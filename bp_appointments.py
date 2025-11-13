@@ -83,15 +83,60 @@ def view_appointments(current_user):
     if not found:
         print("No appointments found.")
 
-#Reschedule appointments
-#Show appointments with ids (Loop over current user pets, loop over each pets appointments e.g nested loop)
-#Select an appointment by id
-#ask user for new date
-#convert date
-#update the appointment date
+def reschedule_appointment(current_user):
+    print("--- Reschedule Appointment ---")
+    view_appointments(current_user)
 
-#Complete appointments
-#Show appointments with ids (Loop over current user pets, loop over each pets appointments e.g nested loop)
-#query the appointment by id
-#change appointment.status to 'complete"
-#print success message
+    appt_id = input("Enter Appointment ID: ")
+    if not appt_id.isdigit():
+        print("Invalid ID.")
+        return
+
+    appt = (
+        session.query(Appointments)
+        .join(Pets)
+        .filter(Appointments.id == int(appt_id), Pets.owner_id == current_user.id)
+        .first()
+    )
+
+    if not appt:
+        print("Appointment not found.")
+        return
+
+    new_date = input("New Date (YYYY-MM-DD): ")
+
+    # Minimal date validation
+    try:
+        new_date_obj = datetime.strptime(new_date, date_format).date()
+    except:
+        print("Invalid date format.")
+        return
+
+    appt.appointment_date = new_date_obj
+    session.commit()
+    print("Appointment rescheduled.")
+
+def complete_appointment(current_user):
+    print("\n--- Complete Appointment ---")
+    view_appointments(current_user)
+
+    appt_id = input("Enter Appointment ID: ")
+    if not appt_id.isdigit():
+        print("Invalid ID.")
+        return
+
+    appt = (
+        session.query(Appointments)
+        .join(Pets)
+        .filter(Appointments.id == int(appt_id), Pets.owner_id == current_user.id)
+        .first()
+    )
+
+    if not appt:
+        print("Appointment not found.")
+        return
+
+    appt.status = "Completed"
+    session.commit()
+    print("Appointment marked as completed.")
+

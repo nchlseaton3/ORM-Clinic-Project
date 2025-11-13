@@ -1,7 +1,7 @@
 from bp_auth import login, register
 from bp_owner import view_owner, update_owner, delete_owner
 from bp_pets import view_pets, create_pet,update_pet, delete_pet
-from bp_appointments import view_appointments, create_appointment
+from bp_appointments import view_appointments, create_appointment, reschedule_appointment, complete_appointment
 
 def welcome_menu():
     while True:
@@ -105,9 +105,6 @@ def main():
     
     current_user = welcome_menu() 
 
-    #After you test you login and register functions, it might be more efficient
-    #to set current_user to a user in your db so you don't have to log in everytime
-    #you want to test something.
     
     if current_user:
         while True:

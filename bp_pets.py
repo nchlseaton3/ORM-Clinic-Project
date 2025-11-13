@@ -37,23 +37,68 @@ def create_pet(current_user):
 
     print("Pet added.")
 
-#Update pets function
-#display current users pets
-#allow them to select a pet BY NAME
-#query that pet from the database
-#get updated info from the user
-#set that pets info to the new info
-#commit changes
-#print new pet info
+def update_pet(current_user):
+    print("--- Update Pet ---")
+    view_pets(current_user)
 
+    pet_id = input("Enter Pet ID (leave blank to cancel): ")
+    if not pet_id:
+        print("Cancelled.")
+        return
 
-#Delete pets function
-#display current users pets
-#allow them to select a pet BY NAME
-#query that pet from the database
-#Ask user if they are sure they want to delete this pet
-#delete pet from the session
-#commit changes
+    if not pet_id.isdigit():
+        print("Invalid ID.")
+        return
+
+    pet = session.query(Pets).filter_by(id=int(pet_id), owner_id=current_user.id).first()
+    if not pet:
+        print("Pet not found.")
+        return
+
+    print("Leave any field blank to keep the current value.")
+    new_name = input(f"Name ({pet.name}): ")
+    new_species = input(f"Species ({pet.species}): ")
+    new_breed = input(f"Breed ({pet.breed}): ")
+    new_age = input(f"Age ({pet.age}): ")
+
+    if new_name:
+        pet.name = new_name
+    if new_species:
+        pet.species = new_species
+    if new_breed:
+        pet.breed = new_breed
+    if new_age.isdigit():
+        pet.age = int(new_age)
+
+    session.commit()
+    print("Pet updated.")
+
+def delete_pet(current_user):
+    print("--- Delete Pet ---")
+    view_pets(current_user)
+
+    pet_id = input("Enter Pet ID (leave blank to cancel): ")
+    if not pet_id:
+        print("Cancelled.")
+        return
+
+    if not pet_id.isdigit():
+        print("Invalid ID.")
+        return
+
+    pet = session.query(Pets).filter_by(id=int(pet_id), owner_id=current_user.id).first()
+    if not pet:
+        print("Pet not found.")
+        return
+
+    confirm = input(f"Delete {pet.name}? (y/n): ")
+    if confirm == "y":
+        session.delete(pet)
+        session.commit()
+        print("Pet deleted.")
+    else:
+        print("Cancelled.")
+
 
 
 

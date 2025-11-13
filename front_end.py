@@ -1,6 +1,6 @@
 from bp_auth import login, register
 from bp_owner import view_owner, update_owner, delete_owner
-from bp_pets import view_pets, create_pet
+from bp_pets import view_pets, create_pet,update_pet, delete_pet
 
 def welcome_menu():
     while True:

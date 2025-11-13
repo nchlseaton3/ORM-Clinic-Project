@@ -1,17 +1,46 @@
-from models import Owners, session
+from models import session
 
-#View profile function
-#displays the current users info
+def view_owner(current_user):
+    print("--- My Profile ---")
+    print(f"Name : {current_user.name}")
+    print(f"Phone: {current_user.phone}")
+    print(f"Email: {current_user.email}")
 
 
-#Update profile function
-#dsiplays current user info
-#allows user to update any of the fields
-#commits changes 
-#shows changes and returns update current_user
+def update_owner(current_user):
+    print("--- Update Profile (leave blank to keep current) ---")
 
-#Update profile function
-#Ask user to confirm they want to delete
-#if so delete the current user from the session
-#commits changes 
-#call main() to start the program over
+    new_name = input(f"Name ({current_user.name}): ")
+    new_phone = input(f"Phone ({current_user.phone}): ")
+    new_email = input(f"Email ({current_user.email}): ")
+    new_password = input("New Password (leave blank to keep current): ")
+
+    if new_name:
+        current_user.name = new_name
+    if new_phone:
+        current_user.phone = new_phone
+    if new_email:
+        current_user.email = new_email
+    if new_password:
+        current_user.password = new_password
+
+    session.commit()
+    print("Profile updated.")
+
+
+def delete_owner(current_user):
+    confirm = input("Are you sure you want to delete your account? (y/n): ").lower()
+
+    if confirm == "y":
+        try:
+            session.delete(current_user)
+            session.commit()
+            print("Account deleted.")
+            return None
+        except:
+            session.rollback()
+            print("Unable to delete account. You may have pets or appointments still linked.")
+            return current_user
+
+    print("Deletion cancelled.")
+    return current_user

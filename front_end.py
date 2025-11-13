@@ -1,4 +1,5 @@
 from bp_auth import login, register
+from bp_owner import view_owner, update_owner, delete_owner
 
 
 def welcome_menu():
@@ -28,26 +29,26 @@ def welcome_menu():
 
 def owner_menu(current_user):
     while True:
-        print("""
-    1.) View Profile
-    2.) Update Profile
-    3.) Delete Profile
-    4.) Back""")
-        choice = input("choose 1-3: ")
-        if choice == '1':
-            #view profile funtion should display the current users info
-            pass
-        elif choice == '2':
-            #update profile function, and returns the updated user
-            #on success, should set current_user to the user that is returned
-            pass
-        elif choice == '3':
-            #delete the current users account
-            pass
-        elif choice == '4':
-            return #Goes back to main menu
+        print("--- Owner Menu ---")
+        print("1) View Profile")
+        print("2) Update Profile")
+        print("3) Delete Profile")
+        print("4) Back")
+
+        choice = input("Choose: ")
+
+        if choice == "1":
+            view_owner(current_user)
+        elif choice == "2":
+            update_owner(current_user)
+        elif choice == "3":
+            result = delete_owner(current_user)
+            if result is None:
+                return None
+        elif choice == "4":
+            return current_user
         else:
-            print("Invalid Selection.")
+            print("Invalid selection.")
 
 def pets_menu(current_user):
     while True:

@@ -1,6 +1,6 @@
 from bp_auth import login, register
 from bp_owner import view_owner, update_owner, delete_owner
-
+from bp_pets import view_pets, create_pet
 
 def welcome_menu():
     while True:
@@ -52,29 +52,27 @@ def owner_menu(current_user):
 
 def pets_menu(current_user):
     while True:
-        print("""
-1.) View my Pets
-2.) Create Pet
-3.) Update Pet
-4.) Delete Pet
-5.) Back""")
-        choice = input("choose 1-5: ")
-        if choice == '1':
-            #function that displays the current user's pets
-            pass
-        elif choice == '2':
-            #function to create a new pet linked to the current user, add to db
-            pass
-        elif choice == '3':
-            #function to update a particular pet 
-            pass
-        elif choice == '4':
-            #function to delete a particuler pet
-            pass
-        elif choice == '5':
+        print("--- Pets Menu ---")
+        print("1) View Pets")
+        print("2) Add Pet")
+        print("3) Update Pet")
+        print("4) Delete Pet")
+        print("5) Back")
+
+        choice = input("Choose: ")
+
+        if choice == "1":
+            view_pets(current_user)
+        elif choice == "2":
+            create_pet(current_user)
+        elif choice == "3":
+            update_pet(current_user)
+        elif choice == "4":
+            delete_pet(current_user)
+        elif choice == "5":
             return
         else:
-            print("Invalid Selection.")
+            print("Invalid choice.")
 
 def appointments_menu(current_user):
     while True:

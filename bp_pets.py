@@ -1,15 +1,41 @@
 from models import Pets, session
 
-#view pets function
-#Takes in current user
-#Loops over all of the current users pets (use the .pets relationship attribute to get list of pets)
-#prints the pets info
+def view_pets(current_user):
+    print("--- My Pets ---")
+    pets = session.query(Pets).filter_by(owner_id=current_user.id).all()
 
-#Create pets function
-#gets pets info from user
-#create Pets() from the info
-#print new pet
+    if not pets:
+        print("You have no pets.")
+        return
 
+    for p in pets:
+        print(f"{p.id}. {p.name} | {p.species} | {p.breed} | {p.age} yrs")
+
+
+def create_pet(current_user):
+    print("--- Add Pet (leave blank to cancel) ---")
+
+    name = input("Name: ")
+    if not name:
+        print("Cancelled.")
+        return
+
+    species = input("Species: ")
+    if not species:
+        print("Cancelled.")
+        return
+
+    breed = input("Breed: ")
+    age = input("Age (number): ")
+    if not age.isdigit():
+        print("Age must be a number.")
+        return
+
+    pet = Pets(name=name, species=species, breed=breed, age=int(age), owner_id=current_user.id)
+    session.add(pet)
+    session.commit()
+
+    print("Pet added.")
 
 #Update pets function
 #display current users pets

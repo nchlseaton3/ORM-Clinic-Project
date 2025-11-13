@@ -1,29 +1,30 @@
-#DONT FORGET TO IMPORT FUNCTIONS AFTER YOU MAKE THEM
+from bp_auth import login, register
 
 
 def welcome_menu():
-    current_user = None
     while True:
-        print("""
---------- Welcome to Pet Clinic --------
-        1.) Login
-        2.) Register
-""")
-        choice = input("select (1 or 2) or quit: ")
-        if choice == '1':
-            #login function
-            #should set the current user on successful login
-            pass
+        print("--- Welcome to Pet Clinic ---")
+        print("1) Login")
+        print("2) Register")
+        print("3) Exit")
 
-        elif choice == '2':
-            #register function
-            #should set the current user on successful register
-            pass
+        choice = input("Choose: ")
 
-        elif choice == 'quit':
-            return
+        if choice == "1":
+            user = login()
+            if user:
+                return user
+        elif choice == "2":
+            user = register()
+            if user:
+                return user
+        elif choice == "3":
+            confirm = input("Are you sure you want to exit? (y/n): ")
+            if confirm.lower() == "y":
+                print("Goodbye.")
+                return None
         else:
-            print("Invalid response please try again.")
+            print("Invalid choice. Try again.")
 
 def owner_menu(current_user):
     while True:
